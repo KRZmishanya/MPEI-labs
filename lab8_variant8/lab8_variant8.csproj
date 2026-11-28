@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsWindows>$([MSBuild]::IsOSPlatform('Windows'))</IsWindows>
+    <OutputType Condition="'$(IsWindows)' == 'true'">WinExe</OutputType>
+    <OutputType Condition="'$(IsWindows)' != 'true'">Exe</OutputType>
+    <TargetFramework Condition="'$(IsWindows)' == 'true'">net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(IsWindows)' != 'true'">net8.0</TargetFramework>
+    <UseWindowsForms Condition="'$(IsWindows)' == 'true'">true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NoWarn Condition="'$(IsWindows)' != 'true'">CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsWindows)' != 'true'">
+    <Reference Include="$(NuGetPackageRoot)microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Windows.Forms.dll" />
+    <Reference Include="$(NuGetPackageRoot)microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Windows.Forms.Primitives.dll" />
+    <Reference Include="$(NuGetPackageRoot)microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Drawing.dll" />
+    <Reference Include="$(NuGetPackageRoot)microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Drawing.Common.dll" />
+    <Reference Include="$(NuGetPackageRoot)microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/Accessibility.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="sample_times.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
